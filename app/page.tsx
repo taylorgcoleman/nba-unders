@@ -347,10 +347,8 @@ return (
 <div
   style={{
     display: "flex",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
-    marginBottom: "20px",
-    maxWidth: "600px",
+    alignItems: "center",
+    marginBottom: "10px",
   }}
 >
   <div>
