@@ -296,7 +296,7 @@ const healthy =
   player.injuries.length === 0;
 
 return (
-  avgMinutes >= 28 &&
+  avgMinutes >= 26 &&
   isActive &&
   healthy
 );
