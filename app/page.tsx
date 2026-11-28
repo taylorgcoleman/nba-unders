@@ -90,13 +90,18 @@ setScheduleDate(
         return (
 <div
   key={game.id}
-  style={{
-    background: "#111827",
-    border: "1px solid #374151",
-    borderRadius: "12px",
-    marginBottom: "12px",
-    overflow: "hidden",
-  }}
+style={{
+  marginBottom: "20px",
+  padding: "20px",
+  maxWidth: "750px",
+    borderLeft: "6px solid #22c55e",
+  borderRadius: "20px",
+  background: "rgba(15,23,42,.75)",
+  backdropFilter: "blur(12px)",
+  border: "1px solid rgba(255,255,255,.08)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,.35)",
+}}
 >
   
   <button
@@ -167,7 +172,8 @@ setPlayerLogs((prev: any) => ({
       padding: "16px",
       background: "transparent",
       border: "none",
-      color: "white",
+color: "#f8fafc",
+textShadow: "0 0 12px rgba(34,197,94,.4)",
       textAlign: "left",
       cursor: "pointer",
       fontSize: "20px",
@@ -194,6 +200,7 @@ setPlayerLogs((prev: any) => ({
     borderRadius: "8px",
     padding: "12px",
     marginBottom: "20px",
+    maxWidth: "750px",
   }}
 >
   <h3
@@ -307,12 +314,17 @@ return (
 
 <div
   key={player.id}
-  style={{
-    marginBottom: "16px",
-    padding: "12px",
-    border: "1px solid #374151",
-    borderRadius: "8px",
-  }}
+style={{
+  marginBottom: "20px",
+  padding: "20px",
+  maxWidth: "750px",
+  borderRadius: "20px",
+  background: "rgba(15,23,42,.75)",
+  backdropFilter: "blur(12px)",
+  border: "1px solid rgba(255,255,255,.08)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,.35)",
+}}
 >
 
 <div key={player.id}>
@@ -331,31 +343,48 @@ return (
       : "0.0";
 
 return (
-  <div
-    style={{
-      fontSize: "20px",
-      fontWeight: "bold",
-      marginBottom: "12px",
-    }}
-  >
-    <span
+
+<div
+  style={{
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: "20px",
+    maxWidth: "600px",
+  }}
+>
+  <div>
+    <div
       style={{
+        fontSize: "22px",
+        fontWeight: "bold",
         color: "#f97316",
       }}
     >
       {player.displayName}
-    </span>
+    </div>
 
-    {" | "}
-
-    <span
+    <div
       style={{
         color: "#38bdf8",
+        fontSize: "16px",
       }}
     >
       {avgMinutes} MPG
-    </span>
+    </div>
   </div>
+
+  <img
+    src={`https://a.espncdn.com/i/headshots/nba/players/full/${player.id}.png`}
+  alt={player.displayName}
+  style={{
+    width: "130px",
+    height: "130px",
+    objectFit: "contain",
+    marginTop: "-10px",
+  }}
+/>
+</div>
 );
   })()}
 </div>
@@ -374,7 +403,8 @@ gap: "8px",
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   PTS
@@ -406,7 +436,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -419,7 +449,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -438,7 +468,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   REB
@@ -469,7 +500,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -482,7 +513,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -501,7 +532,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   AST
@@ -532,7 +564,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -545,7 +577,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -564,7 +596,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   3PM
@@ -595,7 +628,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -608,7 +641,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -627,7 +660,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   PRA
@@ -661,7 +695,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -674,7 +708,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -739,12 +773,17 @@ return (
 
 <div
   key={player.id}
-  style={{
-    marginBottom: "16px",
-    padding: "12px",
-    border: "1px solid #374151",
-    borderRadius: "8px",
-  }}
+style={{
+  marginBottom: "20px",
+  padding: "20px",
+  maxWidth: "750px",
+  borderRadius: "20px",
+  background: "rgba(15,23,42,.75)",
+  backdropFilter: "blur(12px)",
+  border: "1px solid rgba(255,255,255,.08)",
+  boxShadow:
+    "0 10px 30px rgba(0,0,0,.35)",
+}}
 >
 
 <div key={player.id}>
@@ -763,31 +802,48 @@ return (
       : "0.0";
 
 return (
-  <div
-    style={{
-      fontSize: "20px",
-      fontWeight: "bold",
-      marginBottom: "12px",
-    }}
-  >
-    <span
+
+
+
+<div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    marginBottom: "10px",
+  }}
+>
+  <div>
+    <div
       style={{
+        fontSize: "22px",
+        fontWeight: "bold",
         color: "#f97316",
       }}
     >
       {player.displayName}
-    </span>
+    </div>
 
-    {" | "}
-
-    <span
+    <div
       style={{
         color: "#38bdf8",
+        fontSize: "16px",
       }}
     >
       {avgMinutes} MPG
-    </span>
+    </div>
   </div>
+
+  <img
+    src={`https://a.espncdn.com/i/headshots/nba/players/full/${player.id}.png`}
+  alt={player.displayName}
+  style={{
+    width: "130px",
+    height: "130px",
+    objectFit: "contain",
+    marginTop: "-10px",
+  }}
+/>
+</div>
 );
   })()}
 </div>
@@ -806,10 +862,58 @@ gap: "8px",
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
-  PTS
+<div
+  style={{
+    color: "#22c55e",
+    fontSize: "12px",
+    letterSpacing: "2px",
+    marginBottom: "4px",
+  }}
+>
+  THE QUEST
+</div>
+
+<div
+  style={{
+    fontSize: "22px",
+    fontWeight: "bold",
+    color: "white",
+    marginBottom: "8px",
+  }}
+>
+  POINTS
+
+<div
+  style={{
+    fontSize: "54px",
+    fontWeight: "bold",
+    color: "#22c55e",
+    marginTop: "20px",
+marginBottom: "20px",
+
+  }}
+>
+  80%
+
+<div
+  style={{
+    fontSize: "24px",
+    fontWeight: "bold",
+    color: "#f8fafc",
+    marginBottom: "20px",
+  }}
+>
+  10+ PTS
+</div>
+
+</div>
+
+</div>
+
 
   {[
     10, 15, 20, 25, 30, 35, 40,
@@ -838,7 +942,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -851,7 +955,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -870,7 +974,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   REB
@@ -901,7 +1006,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -914,7 +1019,7 @@ color:
   }}
 >
   {stat.hits === 0 ? "🧊" : "🔴"}{" "}{
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -932,7 +1037,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   AST
@@ -963,7 +1069,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -976,7 +1082,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -995,7 +1101,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   3PM
@@ -1026,7 +1133,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -1039,7 +1146,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
@@ -1058,7 +1165,8 @@ color:
     background: "#0f172a",
     border: "1px solid #334155",
     borderRadius: "8px",
-padding: "4px",
+padding: "12px",
+minWidth: "300px",
   }}
 >
   PRA
@@ -1092,7 +1200,7 @@ padding: "4px",
   key={stat.line}
   style={{
 color:
-  stat.hits === 10
+  stat.hits >= 9
     ? "#f97316"
     : stat.hits >= 7
     ? "#22c55e"
@@ -1105,7 +1213,7 @@ color:
   }}
 >
 {
-  stat.hits === 10
+  stat.hits >= 9
     ? "🔥"
     : stat.hits >= 7
     ? "🟢"
