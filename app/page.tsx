@@ -185,6 +185,82 @@ setPlayerLogs((prev: any) => ({
         borderTop: "1px solid #374151",
       }}
     >
+
+
+<div
+  style={{
+    background: "#111827",
+    border: "1px solid #ef4444",
+    borderRadius: "8px",
+    padding: "12px",
+    marginBottom: "20px",
+  }}
+>
+  <h3
+    style={{
+      color: "#ef4444",
+      fontSize: "24px",
+      marginBottom: "12px",
+    }}
+  >
+    🚑 Injury Report
+  </h3>
+
+  <h4 style={{ color: "#22c55e", marginBottom: "8px" }}>
+    Away Team Injuries
+  </h4>
+
+  {(rosters[game.id]?.away || [])
+    .filter(
+      (player: any) =>
+        player?.injuries &&
+        player.injuries.length > 0
+    )
+    .map((player: any) => (
+      <div
+        key={player.id}
+        style={{
+          padding: "4px 0",
+          color: "#f8fafc",
+        }}
+      >
+        <strong>{player.displayName}</strong>
+        {" - "}
+        {player.injuries[0]?.status || "Injured"}
+      </div>
+    ))}
+
+  <h4
+    style={{
+      color: "#38bdf8",
+      marginTop: "16px",
+      marginBottom: "8px",
+    }}
+  >
+    Home Team Injuries
+  </h4>
+
+  {(rosters[game.id]?.home || [])
+    .filter(
+      (player: any) =>
+        player?.injuries &&
+        player.injuries.length > 0
+    )
+    .map((player: any) => (
+      <div
+        key={player.id}
+        style={{
+          padding: "4px 0",
+          color: "#f8fafc",
+        }}
+      >
+        <strong>{player.displayName}</strong>
+        {" - "}
+        {player.injuries[0]?.status || "Injured"}
+      </div>
+    ))}
+</div>
+
 <div>
   <h3
   style={{
