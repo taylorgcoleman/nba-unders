@@ -408,27 +408,25 @@ minWidth: "300px",
   PTS
 
   {[
-    10, 15, 20, 25, 30, 35, 40,
-  ]
-    .map((line) => {
-      const recentLogs =
-        playerLogs[player.id]
-          ?.slice(0, 10) || [];
+  10, 15, 20, 25, 30, 35, 40,
+]
+  .map((line) => {
+    const recentLogs =
+      playerLogs[player.id]
+        ?.slice(0, 10) || [];
 
-      const hits =
-        recentLogs.filter(
-          (game: any) =>
-            game.pts >= line
-        ).length;
+    const hits =
+      recentLogs.filter(
+(game: any) => game.pts >= line
+      ).length;
 
-      return {
-        line,
-        hits,
-      };
-    })
-
-
-.map((stat) => (
+    return {
+      line,
+      hits,
+    };
+  })
+  .filter((stat) => stat.hits <= 2)
+  .map((stat) => (
 
 <div
   key={stat.line}
@@ -447,17 +445,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -492,7 +486,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -511,17 +505,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -556,7 +546,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -575,17 +565,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -620,7 +606,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -639,17 +625,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -687,7 +669,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -706,17 +688,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -864,16 +842,6 @@ padding: "12px",
 minWidth: "300px",
   }}
 >
-<div
-  style={{
-    color: "#22c55e",
-    fontSize: "12px",
-    letterSpacing: "2px",
-    marginBottom: "4px",
-  }}
->
-  THE QUEST
-</div>
 
 <div
   style={{
@@ -895,18 +863,6 @@ marginBottom: "20px",
 
   }}
 >
-  80%
-
-<div
-  style={{
-    fontSize: "24px",
-    fontWeight: "bold",
-    color: "#f8fafc",
-    marginBottom: "20px",
-  }}
->
-  10+ PTS
-</div>
 
 </div>
 
@@ -933,7 +889,7 @@ marginBottom: "20px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 
 <div
@@ -953,17 +909,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+{stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -998,7 +950,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -1017,16 +969,12 @@ color:
   }}
 >
   {stat.hits === 0 ? "🧊" : "🔴"}{" "}{
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
-}  {stat.line}+ : {stat.hits}/10
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
+}  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -1061,7 +1009,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -1080,17 +1028,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -1125,7 +1069,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -1144,17 +1088,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
     ))}
 </div>
@@ -1192,7 +1132,7 @@ minWidth: "300px",
       };
     })
 
-
+ .filter((stat) => stat.hits <= 2)
 .map((stat) => (
 <div
   key={stat.line}
@@ -1211,17 +1151,13 @@ color:
   }}
 >
 {
-  stat.hits >= 9
-    ? "🔥"
-    : stat.hits >= 7
-    ? "🟢"
-    : stat.hits >= 4
-    ? "🟡"
-    : stat.hits >= 1
-    ? "🔴"
-    : "🧊"
+stat.hits === 0
+  ? "🧊"
+  : stat.hits <= 1
+  ? "❄️"
+  : "🚫"
 }
-  {stat.line}+ : {stat.hits}/10
+  {stat.line}+ : MISSED {10 - stat.hits}/10
 </div>
 
     ))}
