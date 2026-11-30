@@ -425,22 +425,18 @@ minWidth: "300px",
       hits,
     };
   })
-  .filter((stat) => stat.hits <= 2)
+  
   .map((stat) => (
 
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -451,7 +447,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -486,21 +483,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -511,7 +504,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -546,21 +540,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -571,7 +561,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -606,21 +597,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -631,7 +618,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -669,21 +657,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -694,7 +678,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -889,22 +874,18 @@ marginBottom: "20px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -915,7 +896,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-{stat.line}+ : MISSED {10 - stat.hits}/10
+{stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+{stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -950,21 +932,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -974,7 +952,9 @@ stat.hits === 0
   : stat.hits <= 1
   ? "❄️"
   : "🚫"
-}  {stat.line}+ : MISSED {10 - stat.hits}/10
+}  
+{stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+{stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -1009,21 +989,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -1034,7 +1010,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -1069,21 +1046,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -1094,7 +1067,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
     ))}
 </div>
@@ -1132,21 +1106,17 @@ minWidth: "300px",
       };
     })
 
- .filter((stat) => stat.hits <= 2)
+ 
 .map((stat) => (
 <div
   key={stat.line}
   style={{
 color:
-  stat.hits >= 9
+  stat.hits === 10 || stat.hits === 0
     ? "#f97316"
-    : stat.hits >= 7
+    : stat.hits === 9 || stat.hits === 1
     ? "#22c55e"
-    : stat.hits >= 4
-    ? "#eab308"
-    : stat.hits >= 1
-    ? "#ef4444"
-    : "#38bdf8",
+    : "#94a3b8",
     fontWeight: "bold",
   }}
 >
@@ -1157,7 +1127,8 @@ stat.hits === 0
   ? "❄️"
   : "🚫"
 }
-  {stat.line}+ : MISSED {10 - stat.hits}/10
+  {stat.hits === 10 || stat.hits === 0 ? "🔥 " : ""}
+  {stat.line}+ : {stat.hits}/10
 </div>
 
     ))}
